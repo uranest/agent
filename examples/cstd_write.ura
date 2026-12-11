@@ -1,0 +1,5 @@
+use "@/cstd"
+
+fn main() i32:
+    cstd::dprintf(1, "from cstd\n")
+    return 0
