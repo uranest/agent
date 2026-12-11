@@ -1,0 +1,18 @@
+use "@/core"
+
+spec Age:
+    ok(value i32)
+    empty()
+
+fn parse(n i32) Age:
+    if n <= 0:
+        return Age::empty()
+    return Age::ok(n)
+
+fn main() i32:
+    match parse(7):
+        case ok(v):
+            io::out($"age {v}\n")
+        case empty():
+            io::out("none\n")
+    return 0
