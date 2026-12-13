@@ -25,3 +25,17 @@ h Array<i32>
 fn add(a i32, b i32) i32:
     return a + b
 
+if x > 0:
+    io::out("pos\n")
+elif x < 0:
+    io::out("neg\n")
+else:
+    io::out("zero\n")
+
+while i < n:
+    i += 1
+
+for item in list:
+    io::out($"{item}\n")
+```
+
