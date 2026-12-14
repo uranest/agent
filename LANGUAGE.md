@@ -39,3 +39,16 @@ for item in list:
     io::out($"{item}\n")
 ```
 
+## Errors = `spec`
+
+No try/catch, no Result/Option/`?`. Each fn picks its own tagged union:
+
+```ura
+spec Age:
+    ok(value i32)
+    empty()
+
+fn parse() Age:
+    return Age::ok(5)
+
+fn main() i32:
