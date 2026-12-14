@@ -52,3 +52,17 @@ fn parse() Age:
     return Age::ok(5)
 
 fn main() i32:
+    match parse():
+        case ok(v):
+            io::out($"{v}\n")
+        case empty():
+    return 0
+```
+
+## Ownership
+
+```ura
+operator clean(h &Heap):
+    h.release()
+
+clean(x)          // clean one value + clear
