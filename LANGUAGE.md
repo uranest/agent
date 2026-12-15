@@ -66,3 +66,16 @@ operator clean(h &Heap):
     h.release()
 
 clean(x)          // clean one value + clear
+```
+
+Word is **`clean`**, never `drop`.
+
+## Structs / methods / from
+
+```ura
+struct Point:
+    x i32
+    y i32
+
+    fn len(self) i32:
+        return self.x + self.y
