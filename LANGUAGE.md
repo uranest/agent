@@ -79,3 +79,17 @@ struct Point:
 
     fn len(self) i32:
         return self.x + self.y
+
+struct Dog from Animal:
+    fn bark(self):
+        io::out("woof\n")
+```
+
+Inheritance is compile-time paste (`from`). No vtables.
+
+## Modules / packages
+
+```ura
+use "@/core"
+use "@/cstd"
+use "./local"
