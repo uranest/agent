@@ -93,3 +93,16 @@ Inheritance is compile-time paste (`from`). No vtables.
 use "@/core"
 use "@/cstd"
 use "./local"
+
+mod config:
+    WIDTH i32 = 80
+```
+
+Constants live in a `mod`.
+
+## Format strings
+
+```ura
+io::out($"x = {x}, name = {name}\n")
+```
+
