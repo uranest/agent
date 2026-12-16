@@ -106,3 +106,17 @@ Constants live in a `mod`.
 io::out($"x = {x}, name = {name}\n")
 ```
 
+Built-ins print via the compiler; structs need `operator $` or print attributes.
+
+## Macros
+
+```ura
+@if os == "linux":
+    // kept
+@elif os == "windows":
+    // windows
+@else:
+    // other
+```
+
+`os` is `linux` | `macos` | `windows`. Also `arch`, `has("lib")`.
