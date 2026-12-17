@@ -55,3 +55,31 @@ fn main() i32:
     a Array<i32>
     a.push(1)
 
+    pool Heap = Heap::arena(4096)
+    @heap pool
+    hot Array<i32>
+    hot.reserve(8)
+
+    io::out($"{io::cyan}ok{io::reset}\n")
+    return 0
+```
+
+- `Array<T>` / `String` — size, push, for-in, clean
+- `Heap::arena` — bump allocator; `free` on arena is soft (no libc free);
+  real release when the Heap is cleaned in its creating scope
+- `@heap pool` — push onto `alloc.current` (nested calls pop on return);
+  new Array/String stamp the top
+- `io::out` / `io::err` / `io::input` / ANSI `io::cyan`…
+
+## cstd highlights
+
+```ura
+use "@/cstd"
+
+fn main() i32:
+    cstd::dprintf(1, "hello\n")
+    n u64 = cstd::strlen("ab")
+    return 0
+```
+
+OS-only APIs sit behind `@if os`. Windows CRT/Winsock live in `cstd/windows.ura`.
