@@ -67,9 +67,9 @@ fn main() i32:
 - `Array<T>` / `String` — size, push, for-in, clean
 - `Heap::arena` — bump allocator; `free` on arena is soft (no libc free);
   real release when the Heap is cleaned in its creating scope
-- `@heap pool` — push onto `alloc.current` (nested calls pop on return);
+- `@heap pool:` — push onto `alloc.current` (nested calls pop on return);
   new Array/String stamp the top
-- `io::out` / `io::err` / `io::input` / ANSI `io::cyan`…
+- `io::out` / `io::err` / `io::readline` / ANSI `io::cyan`…
 
 ## cstd highlights
 
