@@ -1,6 +1,16 @@
-# agent
+<p align="center">
+  <img src="https://raw.githubusercontent.com/uranest/core/main/assets/logo.png" width="110" alt="Ura">
+</p>
 
-Guides and tiny examples so an AI (or a human) can write current Ura without guessing.
+<h1 align="center">agent</h1>
+
+<p align="center">
+  Guides and tiny examples so an AI, or a human, can write current <a href="https://github.com/uranest/ura">Ura</a>.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/version-0.0.1-2F74E8" alt="version 0.0.1">
+</p>
 
 ```
   read order
@@ -53,4 +63,13 @@ From `examples/hello.ura` (needs `core` in `ura.lock`).
 ## See also
 
 - Compiler: [uranest/ura](https://github.com/uranest/ura)
-- Examples and demos: [github.com/mohammedhrima](https://github.com/mohammedhrima)
+- [Atelier](https://github.com/mohammedhrima/booking)
+- [calc](https://github.com/mohammedhrima/calc)
+- [chatroom](https://github.com/mohammedhrima/chatroom)
+- [donut](https://github.com/mohammedhrima/donut)
+- [pacman](https://github.com/mohammedhrima/pacman)
+- [snake](https://github.com/mohammedhrima/snake)
+- [tetris](https://github.com/mohammedhrima/tetris)
+- [raytracer](https://github.com/mohammedhrima/Raytracer)
+- [website](https://github.com/mohammedhrima/website)
+- [vscode](https://github.com/mohammedhrima/vscode)
