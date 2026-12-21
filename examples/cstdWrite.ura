@@ -1,3 +1,4 @@
+// library edge only — apps should call io::out from core
 use "@/cstd"
 
 fn main() i32:

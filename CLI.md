@@ -5,24 +5,36 @@
 ```
 ura init hello          # folder + main.ura + ura.lock
 cd hello
-ura install             # pull lock → ~/.ura/deps + ./deps/
-ura main.ura            # builds ./main
-./main
+ura install             # pull lock → ~/.ura/deps + ./@/
+ura run                 # builds and runs ./main
+```
+
+`ura init` runs once. Inside that project, `ura init --agent` copies `AGENTS.md`, `LANGUAGE.md`, `PACKAGES.md`, `CLI.md`, and `STYLE.md` from uranest/agent. `ura install` copies those files again so they stay in sync.
+
+```
+ura init --dep json     # library: _.ura + ura.lock
 ```
 
 ## Build flags
 
+Flags take `-` or `--`. `-san` and `--san` are the same.
+
 ```
 ura main.ura            # default
-ura main.ura -O2        # also -O -O0 -O1 -O3 -Os -Oz
-ura main.ura -san       # ASan + UBSan
-ura main.ura -ll        # print LLVM IR
+ura main.ura math.ura   # more files, one program
+ura main.ura -O2        # also --O2, -O, -O0 -O1 -O3 -Os -Oz
+ura main.ura --san      # ASan + UBSan (also -san)
+ura main.ura -o hello   # write ./hello (also --o hello)
+ura main.ura -live      # recompile when .ura files change
+ura main.ura -ll        # print LLVM IR (also --ll)
 ura main.ura -ucg       # print ucg
 ura main.ura -ast
 ura main.ura -tokens
-ura -help
-ura -version
+ura --help              # also -help
+ura --version           # also -version
 ```
+
+`ura run main.ura -- a b` passes `a b` to the program.
 
 ## Packages
 
@@ -34,6 +46,8 @@ ura update
 ura remove json
 ura list
 ```
+
+Reusable libraries install from `github.com/uranest/<name>`. Apps and demos live on [mohammedhrima](https://github.com/mohammedhrima).
 
 ## Install the compiler
 

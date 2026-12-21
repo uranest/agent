@@ -1,38 +1,46 @@
 # AGENTS — read before writing Ura
 
 1. Language hard rules → [LANGUAGE.md](LANGUAGE.md)
-2. Packages → [PACKAGES.md](PACKAGES.md) (`use "@/cstd"`, `use "@/core"`)
+2. Packages and where repos live → [PACKAGES.md](PACKAGES.md) (`use "@/core"`)
 3. Build → [CLI.md](CLI.md)
 4. Style → [STYLE.md](STYLE.md)
+
+## Repos
+
+Reusable libraries stay in [uranest](https://github.com/uranest).
+Apps, games, demos, and other projects live on [mohammedhrima](https://github.com/mohammedhrima). Open that profile to see a library in use.
 
 ## Do
 
 ```ura
 use "@/core"
-use "@/cstd"
 
 fn main() i32:
     io::out($"hi\n")
-    cstd::dprintf(1, "raw\n")
     return 0
 ```
 
-- `String` / `Array<T>` for data
-- errors as `spec` + `match`
-- `clean` (not drop)
+- `String` / `Array<T>` / `Map` / `Set` for data
+- errors as `spec` + `match`; core I/O uses `Promise` / `Maybe` / `Status`
+- keep every `match` at the same level as its caller
+- `clean`
 - one `&` only
-- C only through `cstd::`
+- camelCase names; PascalCase types
+- apps call `@/core`; reach for `cstd` only when core has no wrapper
 
 ## Don't
 
 | Avoid | Use instead |
 |---|---|
-| bare `proto printf` in app/core | `cstd::` |
-| `try` / `catch` / `Result` / `?` | `spec` |
+| bare `proto printf` in app/core | `io::out` / core wrappers |
+| `try` / `catch` / `Result` / `?` | `spec`, `Maybe`, `Promise` |
+| nested `match` inside a `case` | bind the value, then match the next call |
 | `T[]` + malloc/free in app code | `Array<T>` / `Heap` |
 | `&&T` | one `&T` |
 | `.len` on `T[]` | container `.size` |
-| invent libc wrappers in every package | depend on `uranest/cstd` |
+| `cstd::` in apps when core already wraps the call | `File`, `env::get`, `io::out`, … |
+| invent libc wrappers in every package | depend on `uranest/cstd` from libraries |
+| snake_case Ura names | camelCase (`isEmpty`, `chunkBytes`) |
 
 ## Compile check
 
@@ -41,4 +49,4 @@ ura main.ura
 ./main
 ```
 
-Unknown flag → `ura -help` (lists `-san`, `-O*`, `-ll`, …).
+Unknown flag → `ura -help` or `ura --help` (lists `-san` / `--san`, `-O*`, `-o` / `--o`, `-live`, `-ll`, …).
