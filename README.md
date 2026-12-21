@@ -67,7 +67,7 @@ From `examples/hello.ura` (needs `core` in `ura.lock`).
 - [calc](https://github.com/mohammedhrima/calc)
 - [chatroom](https://github.com/mohammedhrima/chatroom)
 - [donut](https://github.com/mohammedhrima/donut)
-- [pacman](https://github.com/mohammedhrima/pacman)
+- [pacman](https://github.com/mohammedhrima/ura-pacman)
 - [snake](https://github.com/mohammedhrima/snake)
 - [tetris](https://github.com/mohammedhrima/tetris)
 - [raytracer](https://github.com/mohammedhrima/Raytracer)
