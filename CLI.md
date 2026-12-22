@@ -62,13 +62,13 @@ Reusable libraries install from `github.com/uranest/<name>`. Apps and demos live
 Linux / macOS:
 
 ```
-curl -fsSL https://raw.githubusercontent.com/uranest/ura/main/install.sh | sh
+curl -fsSL https://uranest.github.io/website/install.sh | sh
 ```
 
 Windows:
 
 ```
-irm https://raw.githubusercontent.com/uranest/ura/main/install.ps1 | iex
+irm https://uranest.github.io/website/install.ps1 | iex
 ```
 
 Source builds use LLVM 12 to 23. `--llvm 18` picks one version. The installer also copies editor support for VS Code, Cursor, Vim, Neovim, and Emacs.
