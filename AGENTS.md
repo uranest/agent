@@ -1,5 +1,7 @@
 # AGENTS — read before writing Ura
 
+Inside the project, copy these guides with `ura init --agent`, then `ura install`. [LANGUAGE.md](LANGUAGE.md) is the current feature list.
+
 1. Language hard rules → [LANGUAGE.md](LANGUAGE.md)
 2. Packages and where repos live → [PACKAGES.md](PACKAGES.md) (`use "@/core"`)
 3. Build → [CLI.md](CLI.md)

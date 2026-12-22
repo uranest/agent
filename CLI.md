@@ -2,14 +2,22 @@
 
 ## Project
 
+First program:
+
 ```
-ura init hello          # folder + main.ura + ura.lock
-cd hello
-ura install             # pull lock → ~/.ura/deps + ./@/
-ura run                 # builds and runs ./main
+ura init hello && cd hello
+ura install
+ura run
 ```
 
-`ura init` runs once. Inside that project, `ura init --agent` copies `AGENTS.md`, `LANGUAGE.md`, `PACKAGES.md`, `CLI.md`, and `STYLE.md` from uranest/agent. `ura install` copies those files again so they stay in sync.
+If an AI agent is writing the code, inside that project:
+
+```
+ura init --agent
+ura install
+```
+
+`ura init` runs once. `ura init --agent` copies `AGENTS.md`, `LANGUAGE.md`, `PACKAGES.md`, `CLI.md`, and `STYLE.md` from uranest/agent. `ura install` copies those files again so they stay in sync.
 
 ```
 ura init --dep json     # library: _.ura + ura.lock
@@ -50,6 +58,20 @@ ura list
 Reusable libraries install from `github.com/uranest/<name>`. Apps and demos live on [mohammedhrima](https://github.com/mohammedhrima).
 
 ## Install the compiler
+
+Linux / macOS:
+
+```
+curl -fsSL https://raw.githubusercontent.com/uranest/ura/main/install.sh | sh
+```
+
+Windows:
+
+```
+irm https://raw.githubusercontent.com/uranest/ura/main/install.ps1 | iex
+```
+
+Source builds use LLVM 12 to 23. `--llvm 18` picks one version. The installer also copies editor support for VS Code, Cursor, Vim, Neovim, and Emacs.
 
 From the ura repo (dev):
 

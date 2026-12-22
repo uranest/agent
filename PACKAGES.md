@@ -47,13 +47,18 @@ Project `./@/<name>` → symlink into `~/.ura/deps` (gitignored). Nested package
 | [sqlite](https://github.com/uranest/sqlite) | SQLite driver | apps should use `db` |
 | [postgres](https://github.com/uranest/postgres) | Postgres driver | apps should use `db` |
 | [orm](https://github.com/uranest/orm) | tables on `db` | `Orm::new` |
+| [mongo](https://github.com/uranest/mongo) | libmongoc, JSON documents | `Mongo::Db::open` |
 | [docker](https://github.com/uranest/docker) | container model | `Container::new` |
+| [ansible](https://github.com/uranest/ansible) | Host and Play over ansible-playbook | `Ansible::Play::new` |
 | [graphics](https://github.com/uranest/graphics) | SDL2, raylib, OpenGL | `use "@/graphics/sdl2"` |
 | [vulkan](https://github.com/uranest/vulkan) | Vulkan device | `Vulkan::open` |
 | [opencl](https://github.com/uranest/opencl) | OpenCL device | `OpenCL::open` |
 | [cuda](https://github.com/uranest/cuda) | CUDA device | `Cuda::open` |
 | [gpu](https://github.com/uranest/gpu) | Vulkan, then OpenCL, then CUDA | `Gpu::open` |
+| [ai](https://github.com/uranest/ai) | chat over Ollama and llama | `Ai::ollama` |
+| [llama](https://github.com/uranest/llama) | llama.cpp, GGUF | `Llama::open` |
 | [llvm](https://github.com/uranest/llvm) | LLVM IR from Ura | `LLVM::new` |
+| [test](https://github.com/uranest/test) | checks and totals | `test::same` |
 | [agent](https://github.com/uranest/agent) | these guides | `ura init --agent` |
 
 **Rule:** apps use `@/core`. Libraries may call `@/cstd`. Never put bare libc `proto` in core or apps. Math lives in cstd: `cstd::sqrt`.
