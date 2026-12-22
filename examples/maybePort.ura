@@ -5,6 +5,6 @@ fn main() i32:
     given Maybe<String> = Maybe<String>::some(raw)
     port i32 = match given:
                case some(text): text.to<i32>()
-               case none(): 8080
+               case none():     8080
     io::out($"{port}\n")
     return 0
