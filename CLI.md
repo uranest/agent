@@ -53,6 +53,7 @@ ura install json <url> [version]
 ura update
 ura remove json
 ura list
+ura upgrade             # replace this ura with the latest release
 ```
 
 Reusable libraries install from `github.com/uranest/<name>`. Apps and demos live on [mohammedhrima](https://github.com/mohammedhrima).
