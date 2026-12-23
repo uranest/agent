@@ -1,6 +1,6 @@
 # Packages
 
-Reusable libraries stay in [uranest](https://github.com/uranest). Apps, games, demos, the website, and the editor extension live on [mohammedhrima](https://github.com/mohammedhrima). Open that profile to see a library in use.
+Reusable libraries and tools stay in [uranest](https://github.com/uranest). Projects live on [mohammedhrima](https://github.com/mohammedhrima) as `ura-<name>`. Open that profile to see a library in use.
 
 ## Cache layout
 
@@ -49,7 +49,6 @@ Project `./@/<name>` → symlink into `~/.ura/deps` (gitignored). Nested package
 | [orm](https://github.com/uranest/orm) | tables on `db` | `Orm::new` |
 | [mongo](https://github.com/uranest/mongo) | libmongoc, JSON documents | `Mongo::Db::open` |
 | [docker](https://github.com/uranest/docker) | container model | `Container::new` |
-| [ansible](https://github.com/uranest/ansible) | Host and Play over ansible-playbook | `Ansible::Play::new` |
 | [graphics](https://github.com/uranest/graphics) | SDL2, raylib, OpenGL | `use "@/graphics/sdl2"` |
 | [vulkan](https://github.com/uranest/vulkan) | Vulkan device | `Vulkan::open` |
 | [opencl](https://github.com/uranest/opencl) | OpenCL device | `OpenCL::open` |

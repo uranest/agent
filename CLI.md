@@ -56,7 +56,7 @@ ura list
 ura upgrade             # replace this ura with the latest release
 ```
 
-Reusable libraries install from `github.com/uranest/<name>`. Apps and demos live on [mohammedhrima](https://github.com/mohammedhrima).
+Reusable libraries install from `github.com/uranest/<name>`. Projects live on [mohammedhrima](https://github.com/mohammedhrima) as `ura-<name>`.
 
 ## Install the compiler
 

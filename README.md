@@ -37,15 +37,18 @@
 
 ## Where code lives
 
-Reusable libraries stay in [uranest](https://github.com/uranest): the compiler, `core`, `cstd`, and the other packages you `ura install`.
+[uranest](https://github.com/uranest) holds the libraries and the tools: the compiler, `core`, `cstd`, the other packages you `ura install`, this guide, the website, the editors, and UraJS.
 
-Apps, games, demos, the website, and the editor extension live on [mohammedhrima](https://github.com/mohammedhrima). Those repos show the libraries in use.
+Projects live on [mohammedhrima](https://github.com/mohammedhrima) as `ura-<name>`. Those repos show the libraries in use.
 
 ```
 uranest/ura        compiler and package manager
 uranest/core       String, Array, io, files, sockets
 uranest/cstd       C protos for libraries
 uranest/agent      this repo
+uranest/website    the site
+uranest/editors    editor support
+uranest/ura-js     frontend framework
 ```
 
 ## Example
@@ -63,15 +66,20 @@ From `examples/hello.ura` (needs `core` in `ura.lock`).
 ## See also
 
 - Compiler: [uranest/ura](https://github.com/uranest/ura)
-- [Atelier](https://github.com/mohammedhrima/booking)
-- [calc](https://github.com/mohammedhrima/calc)
-- [chatroom](https://github.com/mohammedhrima/chatroom)
-- [donut](https://github.com/mohammedhrima/donut)
-- [pacman](https://github.com/mohammedhrima/ura-pacman)
-- [snake](https://github.com/mohammedhrima/snake)
-- [tetris](https://github.com/mohammedhrima/tetris)
-- [raytracer](https://github.com/mohammedhrima/Raytracer)
+- [ura-booking](https://github.com/mohammedhrima/ura-booking)
+- [ura-calc](https://github.com/mohammedhrima/ura-calc)
+- [ura-chatroom](https://github.com/mohammedhrima/ura-chatroom)
+- [ura-donut](https://github.com/mohammedhrima/ura-donut)
+- [ura-pacman](https://github.com/mohammedhrima/ura-pacman)
+- [ura-snake](https://github.com/mohammedhrima/ura-snake)
+- [ura-tetris](https://github.com/mohammedhrima/ura-tetris)
+- [ura-raytracer](https://github.com/mohammedhrima/ura-raytracer)
+- [ura-raycaster](https://github.com/mohammedhrima/ura-raycaster)
+- [ura-lantern](https://github.com/mohammedhrima/ura-lantern)
+- [ura-study](https://github.com/mohammedhrima/ura-study)
+- [ura-speed](https://github.com/mohammedhrima/ura-speed)
 - [website](https://github.com/uranest/website)
 - [uranest.github.io/website](https://uranest.github.io/website)
-- [vscode](https://github.com/uranest/vscode)
+- [editors](https://github.com/uranest/editors)
+- [ura-js](https://github.com/uranest/ura-js)
 - [github.com/uranest](https://github.com/uranest)
