@@ -339,7 +339,7 @@ p Point = { x: 3, y: 4 }
 n i32 = dist2({ x: 8, y: 15 })
 ```
 
-A declared struct starts at zero. Nested fields use a second dot. The type on the left names a struct literal. Pass a literal to a fn. A missing field in a literal stays zero. No C or C++ cast.
+A declared struct starts at zero. Nested fields use a second dot. The type on the left names a struct literal. Pass a literal to a fn. A missing field in a literal stays zero. No C or C++ cast. A struct needs at least one attribute. An empty struct is an error.
 
 ## Unpack
 
@@ -365,7 +365,7 @@ struct User:
 u.line()
 ```
 
-A method lives on the struct. `self` is the receiver. Inside a method, a bare field or method name is an error. Write `self.name`. A method on a `&Struct` receiver can change the original.
+A method lives on the struct. `self` is the receiver. Inside a method, a bare field or method name is an error. Write `self.name`. A method on a `&Struct` receiver can change the original. A group of methods with no fields belongs in a `mod`, and the call is `Mod::name()`.
 
 ## Operators
 

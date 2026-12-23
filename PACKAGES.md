@@ -33,6 +33,8 @@ ura install              # every line in cwd ura.lock
 ura install core         # one package, plus the packages it needs
 ```
 
+`ura install` installs Ura packages. A package that needs a C library ships a `Makefile`. If that C library is missing, the package prints the full folder path and the command to copy: `make -C` followed by that path.
+
 Project `./@/<name>` → symlink into `~/.ura/deps` (gitignored). Nested packages a library needs stay in the cache; they stay off the app lock.
 
 ## uranest libraries
