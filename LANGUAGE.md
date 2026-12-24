@@ -306,7 +306,7 @@ app.get("/hello", req &Req) Res:
     return {data: "hello", status: 200}
 ```
 
-A call can take a trailing block as the last argument. HTTP routes use the same shape: `app.get("/", req &Http::Request) Http::Response:` then the handler body.
+A call can take a trailing block as the last argument. HTTP routes use the same shape: `app.get("/", req &Http::Request) Http::Response:` then the handler body. A project can write `type Req = Http::Request` and `type Res = Http::Response` and then use `req &Req` and `Res` to keep the handler short.
 
 ## Pack
 
