@@ -68,11 +68,13 @@ Before a library ships: name its group, use only that group's start verb, and pu
 | [cstd](https://github.com/uranest/cstd) | namespace | C / POSIX / Win protos, libm | `cstd::sqrt` |
 | [json](https://github.com/uranest/json) | local value | JSON values | `Json::object` |
 | [http](https://github.com/uranest/http) | local value | HTTP/1.1 client and server | `Http::new` |
+| [term](https://github.com/uranest/term) | namespace | boot mark and timestamped status lines | `term::banner`, `term::ok` |
 | [db](https://github.com/uranest/db) | facade | one `Db` shape | `Db::new`, then `open` |
 | [sqlite](https://github.com/uranest/sqlite) | resource | SQLite driver | `Sqlite::open` |
 | [postgres](https://github.com/uranest/postgres) | resource | Postgres driver | `Postgres::open` |
 | [clickhouse](https://github.com/uranest/clickhouse) | resource | ClickHouse driver | `Clickhouse::open` |
 | [orm](https://github.com/uranest/orm) | facade | tables on `db` | `Orm::new`, then `open` |
+| [csv](https://github.com/uranest/csv) | namespace | CSV tables, French numbers and dates | `csv::parse`, `csv::number` |
 | [mongo](https://github.com/uranest/mongo) | resource | libmongoc, JSON documents | `Mongo::open` |
 | [docker](https://github.com/uranest/docker) | local value | container model | `Container::new` |
 | [graphics](https://github.com/uranest/graphics) | resource | SDL2, raylib, OpenGL | `Window::open`, `Color::new` |

@@ -170,10 +170,10 @@ elif port == 8080:
 else:
     io::out("custom port\n")
 
-listen i32 = if port == 0: 8080 else: port
+band String = if score >= 90: "high" elif score >= 60: "mid" else: "low"
 ```
 
-Mid-line, `if` gives a value. A value `if` needs an `else`. `elif` chains more tests.
+Mid-line, `if` gives a value. A value `if` needs an `else`. `elif` chains more tests. Keep a value `if` on one line: a newline before `elif` is a syntax error.
 
 ## while
 
@@ -337,9 +337,13 @@ u User
 u.name = "ada"
 p Point = { x: 3, y: 4 }
 n i32 = dist2({ x: 8, y: 15 })
+shelf Array<Book> = [
+    { title: "Dune", year: 1965 },
+    { title: "Neuromancer", year: 1984 }
+]
 ```
 
-A declared struct starts at zero. Nested fields use a second dot. The type on the left names a struct literal. Pass a literal to a fn. A missing field in a literal stays zero. No C or C++ cast. A struct needs at least one attribute. An empty struct is an error.
+A declared struct starts at zero. Nested fields use a second dot. The type on the left names a struct literal, including an unnamed literal inside an `Array`. Pass a literal to a fn. A missing field in a literal stays zero. No C or C++ cast. A struct needs at least one attribute. An empty struct is an error. A struct that owns a `String` needs `operator =` before `Array` push. Write that operator outside the struct.
 
 ## Unpack
 
