@@ -37,30 +37,54 @@ ura install core         # one package, plus the packages it needs
 
 Project `./@/<name>` → symlink into `~/.ura/deps` (gitignored). Nested packages a library needs stay in the cache; they stay off the app lock.
 
+## Library use
+
+Every library uses the same ritual: `use "@/name"`, the group start, `match` on a failed open, methods on the instance, then drop or `close()`.
+
+```ura
+item Type = match Type::open(...):
+            case fail(why):
+                io::fatal(why)
+                return
+            case ok(got): got
+```
+
+| Group | Start |
+|---|---|
+| namespace, no instance | `core`, `cstd`, `test`: `io::out`, `cstd::sqrt`, `test::same` |
+| local value | `Type::new(...)`: `json`, `http`, `docker`, `llvm`, `String`, `Map`, `Color` |
+| resource | `Type::open(...)` returns `Promise<Type>`: `sqlite`, `postgres`, `clickhouse`, `mongo`, `llama`, `graphics` windows, `vulkan`, `opencl`, `cuda` |
+| facade | `Type::new(backend)`, then `open(...)`: `db`, `orm`, `ai` |
+
+`Gpu::open()` is the facade exception. It takes no backend and picks the first one that answers. `File::open` reads. `File::create` writes a new file. `File::append` adds at the end.
+
+Before a library ships: name its group, use only that group's start verb, and put the same sample in the package README, the package test, and the website docs page.
+
 ## uranest libraries
 
-| Package | Role | Call |
-|---|---|---|
-| [core](https://github.com/uranest/core) | String, Array, Map, Set, Heap, io, os, File, env, net, time, Pool | `io::out`, `Array<i32>` |
-| [cstd](https://github.com/uranest/cstd) | C / POSIX / Win protos, libm | `cstd::sqrt` |
-| [json](https://github.com/uranest/json) | JSON values | `Json::parse` |
-| [http](https://github.com/uranest/http) | HTTP/1.1 client and server | `app.listen` |
-| [db](https://github.com/uranest/db) | one `Db` shape | `Db::new` |
-| [sqlite](https://github.com/uranest/sqlite) | SQLite driver | apps should use `db` |
-| [postgres](https://github.com/uranest/postgres) | Postgres driver | apps should use `db` |
-| [orm](https://github.com/uranest/orm) | tables on `db` | `Orm::new` |
-| [mongo](https://github.com/uranest/mongo) | libmongoc, JSON documents | `Mongo::Db::open` |
-| [docker](https://github.com/uranest/docker) | container model | `Container::new` |
-| [graphics](https://github.com/uranest/graphics) | SDL2, raylib, OpenGL | `use "@/graphics/sdl2"` |
-| [vulkan](https://github.com/uranest/vulkan) | Vulkan device | `Vulkan::open` |
-| [opencl](https://github.com/uranest/opencl) | OpenCL device | `OpenCL::open` |
-| [cuda](https://github.com/uranest/cuda) | CUDA device | `Cuda::open` |
-| [gpu](https://github.com/uranest/gpu) | Vulkan, then OpenCL, then CUDA | `Gpu::open` |
-| [ai](https://github.com/uranest/ai) | chat over Ollama and llama | `Ai::ollama` |
-| [llama](https://github.com/uranest/llama) | llama.cpp, GGUF | `Llama::open` |
-| [llvm](https://github.com/uranest/llvm) | LLVM IR from Ura | `LLVM::new` |
-| [test](https://github.com/uranest/test) | checks and totals | `test::same` |
-| [agent](https://github.com/uranest/agent) | these guides | `ura init --agent` |
+| Package | Group | Role | Start |
+|---|---|---|---|
+| [core](https://github.com/uranest/core) | namespace | String, Array, Map, Set, Heap, io, os, File, env, net, time, Pool | `io::out`, `String::new`, `File::open` |
+| [cstd](https://github.com/uranest/cstd) | namespace | C / POSIX / Win protos, libm | `cstd::sqrt` |
+| [json](https://github.com/uranest/json) | local value | JSON values | `Json::object` |
+| [http](https://github.com/uranest/http) | local value | HTTP/1.1 client and server | `Http::new` |
+| [db](https://github.com/uranest/db) | facade | one `Db` shape | `Db::new`, then `open` |
+| [sqlite](https://github.com/uranest/sqlite) | resource | SQLite driver | `Sqlite::open` |
+| [postgres](https://github.com/uranest/postgres) | resource | Postgres driver | `Postgres::open` |
+| [clickhouse](https://github.com/uranest/clickhouse) | resource | ClickHouse driver | `Clickhouse::open` |
+| [orm](https://github.com/uranest/orm) | facade | tables on `db` | `Orm::new`, then `open` |
+| [mongo](https://github.com/uranest/mongo) | resource | libmongoc, JSON documents | `Mongo::open` |
+| [docker](https://github.com/uranest/docker) | local value | container model | `Container::new` |
+| [graphics](https://github.com/uranest/graphics) | resource | SDL2, raylib, OpenGL | `Window::open`, `Color::new` |
+| [vulkan](https://github.com/uranest/vulkan) | resource | Vulkan device | `Vulkan::open` |
+| [opencl](https://github.com/uranest/opencl) | resource | OpenCL device | `OpenCL::open` |
+| [cuda](https://github.com/uranest/cuda) | resource | CUDA device | `Cuda::open` |
+| [gpu](https://github.com/uranest/gpu) | facade | Vulkan, then OpenCL, then CUDA | `Gpu::open` |
+| [ai](https://github.com/uranest/ai) | facade | chat over Ollama and llama | `Ai::new`, then `open` |
+| [llama](https://github.com/uranest/llama) | resource | llama.cpp, GGUF | `Llama::open` |
+| [llvm](https://github.com/uranest/llvm) | local value | LLVM IR from Ura | `LLVM::new` |
+| [test](https://github.com/uranest/test) | namespace | checks and totals | `test::same` |
+| [agent](https://github.com/uranest/agent) | guides | these guides | `ura init --agent` |
 
 **Rule:** apps use `@/core`. Libraries may call `@/cstd`. Never put bare libc `proto` in core or apps. Math lives in cstd: `cstd::sqrt`.
 

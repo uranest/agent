@@ -47,19 +47,45 @@ Raw `i8[]` / `char[]` only at the C edge (`cstd::`), then wrap in `String` / `Ar
 
 ```ura
 file File = match File::open(path):
-            case fail(e):   return Promise::fail(e)
-            case pending(): return Promise::pending()
-            case ok(got):   got
+            case fail(why):
+                io::fatal(why)
+                return
+            case ok(got): got
 
-match file.readfull():
-    case fail(e):
-        io::err(e.chars())
-    case pending():
-    case ok(text):
-        io::out(text.chars())
+text String = match file.readfull():
+              case fail(why):
+                  io::fatal(why)
+                  return
+              case ok(got): got
+io::out(text.chars())
 ```
 
-Bind the value from the match, then match the next call. Do not nest a `match` inside a `case`.
+Bind the value from the match, then match the next call. Do not nest a `match` inside a `case`. A library function that must return the failure still uses `return Promise::fail(why)`. `io::fatal` writes the reason and stops the program.
+
+## Library use
+
+Load with `use "@/name"`. Start with the verb for that group. Handle a failed open with `match` on `ok` / `fail`. Work through methods on the instance. End with drop, or `close()` when the status matters.
+
+```ura
+item Type = match Type::open(...):
+            case fail(why):
+                io::fatal(why)
+                return
+            case ok(got): got
+```
+
+Local values use `Type item = Type::new()` and stay out of `match`.
+
+| Group | Start |
+|---|---|
+| namespace | `io::out`, `cstd::sqrt`, `test::same` |
+| local value | `Type::new(...)` |
+| resource | `Type::open(...)` returns `Promise<Type>` |
+| facade | `Type::new(backend)`, then `open(...)` |
+
+`Gpu::open()` is the facade exception: it picks the first backend that answers. `File::open` reads. `File::create` writes a new file. `File::append` adds at the end.
+
+A new library names its group, uses only that group's start verb, and puts the same sample in the package README, the package test, and the website docs page. Do not invent a new start verb.
 
 ## Naming
 

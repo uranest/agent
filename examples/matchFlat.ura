@@ -13,12 +13,10 @@ fn load(path String) Promise<String>:
     return Promise::ok(raw)
 
 fn main() i32:
-    match load("examples/hello.ura"):
-        case fail(e):
-            io::err(e.chars())
-            return 1
-        case pending():
-            return 1
-        case ok(text):
-            io::out($"{text.size()}\n")
+    text String = match load("examples/hello.ura"):
+                  case fail(why):
+                      io::fatal(why)
+                      return 1
+                  case ok(got): got
+    io::out($"{text.size()}\n")
     return 0

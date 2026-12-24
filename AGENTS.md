@@ -24,7 +24,9 @@ fn main() i32:
 
 - `String` / `Array<T>` / `Map` / `Set` for data
 - errors as `spec` + `match`; core I/O uses `Promise` / `Maybe` / `Status`
+- a failed library open binds with `match`: the fail arm calls `io::fatal(why)` and returns, and `case ok(got): got` keeps the value
 - keep every `match` at the same level as its caller
+- libraries start with the group verb: namespace calls, `Type::new`, `Type::open`, or facade `Type::new(backend)` then `open`
 - `clean`
 - one `&` only
 - camelCase names; PascalCase types
@@ -43,6 +45,7 @@ fn main() i32:
 | `cstd::` in apps when core already wraps the call | `File`, `env::get`, `io::out`, … |
 | invent libc wrappers in every package | depend on `uranest/cstd` from libraries |
 | snake_case Ura names | camelCase (`isEmpty`, `chunkBytes`) |
+| a new library start verb | the group start in [STYLE.md](STYLE.md) |
 
 ## Compile check
 
