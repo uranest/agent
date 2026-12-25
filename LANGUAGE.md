@@ -224,9 +224,8 @@ match n:
     default:
         io::out("other\n")
 
-port i32 = match given:
-           case some(text): text.to<i32>()
-           case none(): 8080
+text String = given ? "8080"
+port i32 = text.to<i32>()
 ```
 
 Keep every `match` at the same level as its caller. Bind the value, then match the next call. A `match` inside `while`, `for`, or `if` is fine.
@@ -238,7 +237,7 @@ file File = match File::open(path):
             case ok(got):   got
 ```
 
-When `match` is the right-hand side of `=`, put every value on the same line as its `case`, align those values in one column, and align every `case` with `match`. `Maybe` matches with `case some(x)` and `case none()`. `Promise` matches with `case pending()`, `case ok(value)`, and `case fail(text)`. `match` may leave a spec case out; that case does nothing.
+When `match` is the right-hand side of `=`, put every value on the same line as its `case`, align those values in one column, and align every `case` with `match`. `Maybe` matches with `case some(x)` and `case none()`. A `Maybe` fallback can also be written with `?`. `Promise` matches with `case pending()`, `case ok(value)`, and `case fail(text)`. `match` may leave a spec case out; that case does nothing.
 
 ## assert
 
@@ -433,18 +432,18 @@ struct Label from Box:
 
 ## spec
 
-No try/catch, no Result/Option/`?`. Each fn picks its own tagged union:
+No try/catch, and no Result/Option unwrap. `?` is the spec fallback. Each fn picks its own tagged union:
 
 ```ura
 spec Age:
-    ok(value i32)
-    empty()
+    none()
+    ok(years i32)
 
 fn parse() Age:
     return Age::ok(5)
 ```
 
-Build a case with `Age::ok(21)`. A case with data needs its values. `sizeof` a spec is the tag plus room for the biggest case. `match` reads the case.
+Build a case with `Age::ok(21)`. A case with data needs its values. `sizeof` a spec is the tag plus room for the biggest case. `match` reads the case. The first case is the miss for `?`.
 
 Core also has:
 
@@ -456,9 +455,8 @@ Core also has:
 
 ```ura
 given Maybe<String> = Maybe<String>::some(raw)
-port i32 = match given:
-           case some(text): text.to<i32>()
-           case none():     8080
+text String = given ? "8080"
+port i32 = text.to<i32>()
 
 p Promise<i32> = Promise<i32>::ok(7)
 match p:
@@ -468,7 +466,20 @@ match p:
         io::out(text.chars())
     case pending():
         io::out("wait\n")
+
+name String = env::get("HOME") ? "."
+found Maybe<String> = env::get("HOME") ? env::get("USERPROFILE")
+home String = env::get("HOME") ? env::get("USERPROFILE") ? "."
 ```
+
+`?` works on a spec. The first case is the miss. The left side is evaluated once. The right side runs only when the left side is that first case. A later case stays, including `some("")`.
+
+- `Spec ? T` returns `T` when every later case holds one value of that type.
+- `Spec ? Spec` returns the same spec.
+- `a ? b ? c` is `(a ? b) ? c`.
+- `?` is looser than `or` and tighter than `=`. `count ? 0 + 1` means `count ? (0 + 1)`.
+- `operator ?` is not allowed.
+- On `Promise`, the first case is `pending()`. `fail` is a later case, so `?` keeps it.
 
 ## Templates, alias, enum
 
