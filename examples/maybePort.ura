@@ -3,8 +3,7 @@ use "@/core"
 fn main() i32:
     raw String = "9090"
     given Maybe<String> = Maybe<String>::some(raw)
-    port i32 = match given:
-               case some(text): text.to<i32>()
-               case none():     8080
+    text String = given ? "8080"
+    port i32 = text.to<i32>()
     io::out($"{port}\n")
     return 0
